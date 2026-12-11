@@ -10,7 +10,9 @@ const FILES = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((cache) => Promise.all(FILES.map((f) => cache.add(f).catch(() => null))))
+      .then(() => self.skipWaiting())
   );
 });
 
